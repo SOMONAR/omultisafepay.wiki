@@ -1,0 +1,33 @@
+## Introduction
+To have the omultisafepay working in an OFBiz instance only a few changes to existing files need to be implemented.
+
+These changes are in:
+* the controller.xml file in the ecommerce component
+* the checkoutpayment.ftl in the ecommerce component
+* the paymentoptions.ftl in the ecommerce component
+
+For the rest no code changes are required. Everything to setup a working test connection (test functionality for a call-out to MultiSafepay) is done through configuration widgets (forms and screens) in the omultisafepay component.
+
+If, for e.g. demonstration purposes, it is required to show how it works in the ecommerce component the changes mentioned above are necessary on top of configuration in the component and in the store.
+
+## Ecommerce controller.xml
+The following changes are required in the controller.xml file to have the ecommerce component work with the omultisafepay component:
+
+1. Linking to the omultisafepay component
+This is to ensure that omultisafepay request-uri's can be called from within the ecommerce component.
+
+The line below must be included in the controller.xml file before the description:
+     <include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>
+
+Resulting in:
+     <site-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://ofbiz.apache.org/dtds/site-conf.xsd">
+        <include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>
+        <description>OFBiz: eCommerce Controller Configuration File</description>
+
+On top of this, in the request-map uri regarding the 'checkExternalPayment' the following line must be added as a response:
+     <response name="omultisafepay" type="request" value="callMultiSafepay"/>
+
+
+
+
