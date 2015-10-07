@@ -18,18 +18,20 @@ This is to ensure that omultisafepay request-uri's can be called from within the
 
 The line below must be included in the controller.xml file before the description:
 
-     `<include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>`
+`<include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>`
 
 Resulting in:
 
-     `<site-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`
-        `xsi:noNamespaceSchemaLocation="http://ofbiz.apache.org/dtds/site-conf.xsd">`
-        `<include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>`
-        `<description>OFBiz: eCommerce Controller Configuration File</description>`
+`<site-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="http://ofbiz.apache.org/dtds/site-conf.xsd">`
+
+  `<include location="component://omultisafepay/webapp/omultisafepay/WEB-INF/controller.xml"/>`
+
+  `<description>OFBiz: eCommerce Controller Configuration File</description>`
 
 On top of this, in the request-map uri regarding the 'checkExternalPayment' request-map the following line must be added as a response:
 
-     `<response name="omultisafepay" type="request" value="callMultiSafepay"/>`
+`<response name="omultisafepay" type="request" value="callMultiSafepay"/>`
 
 ## Configuration
 Configuration of the application (component), to make it work with the 3rd Party Payment provider, is done in the component. It is multi-tenant enabled, as data is stored in the db of the tenant instance.
