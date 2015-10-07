@@ -42,5 +42,7 @@ To configure the settings of the application, access it via:
 
 and click on the 'System Properties' button. This will show an overview of the various configuration options.
 
+### Store configuration
+In order to have your store working with the component, 3 uri's need to be set in the store. These uri's are defined in the omultisafepay-demodata.xml file in the data directory of the component.
 
 
