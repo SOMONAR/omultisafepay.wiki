@@ -1,5 +1,5 @@
 ## Introduction
-To have the omultisafepay working in an OFBiz instance only a few changes to existing files need to be implemented.
+To have the omultisafepay component working in an OFBiz instance only a few changes to existing files need to be implemented.
 
 These changes are in:
 * the controller.xml file in the ecommerce component
