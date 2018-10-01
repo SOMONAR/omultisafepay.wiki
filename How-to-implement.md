@@ -10,7 +10,7 @@ For the rest no code changes are required. Everything to setup a working test co
 
 If, for e.g. demonstration purposes, it is required to show how it works in the ecommerce component the changes mentioned above are necessary on top of configuration in the component and in the store.
 
-## Ecommerce controller.xml
+## Changes to 'controller.xml'in the ecommerce component
 The following changes are required in the controller.xml file to have the ecommerce component work with the omultisafepay component:
 
 1. Linking to the omultisafepay component
