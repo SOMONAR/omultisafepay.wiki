@@ -33,6 +33,18 @@ On top of this, in the request-map uri regarding the 'checkExternalPayment' requ
 
 `<response name="omultisafepay" type="request" value="callMultiSafepay"/>`
 
+resulting in:
+
+    <request-map uri="checkExternalPayment">
+        <security https="true" direct-request="false"/>
+        <event type="java" path="org.ofbiz.order.shoppingcart.CheckOutEvents" invoke="checkExternalPayment"/>
+        <response name="none" type="request" value="emailorder"/>
+        <response name="offline" type="request" value="emailorder"/>
+        <response name="omultisafepay" type="request" value="callMultiSafepay"/>
+        <response name="error" type="view" value="checkoutreview"/>
+    </request-map>
+
+
 ## Configuration
 Configuration of the application (component), to make it work with the 3rd Party Payment provider, is done in the component. It is multi-tenant enabled, as data is stored in the db of the tenant instance.
 
