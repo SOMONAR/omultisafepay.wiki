@@ -58,6 +58,16 @@ And in the request-map uri regarding the 'onePageCheckExternalPayment' request-m
 ## order component - changes to 'CheckoutPayment.ftl'
 In the section regarding the payment options add following:
 
+    <#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
+        <#include "component://omultisafepay/templates/omultisafepay.ftl"/>
+        <event type="java" path="org.ofbiz.order.shoppingcart.CheckOutEvents" invoke="checkExternalPayment"/>
+        <response name="none" type="request" value="emailorder"/>
+        <response name="offline" type="request" value="emailorder"/>
+        <response name="omultisafepay" type="request" value="callMultiSafepay"/>
+        <response name="error" type="view" value="checkoutreview"/>
+    </#if>
+
+
 <#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
  <#include "component://omultisafepay/templates/omultisafepay.ftl"/>
 </#if>
