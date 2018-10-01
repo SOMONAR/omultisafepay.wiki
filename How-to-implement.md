@@ -55,7 +55,7 @@ And in the request-map uri regarding the 'onePageCheckExternalPayment' request-m
         <response name="error" type="view" value="checkoutreview"/>
     </request-map>
 
-## order component - changes to 'CheckoutPayment.ftl'
+## ecommerce component - changes to 'CheckoutPayment.ftl'
 In the section regarding the payment options add following:
 
     <#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
