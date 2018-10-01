@@ -60,18 +60,7 @@ In the section regarding the payment options add following:
 
     <#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
         <#include "component://omultisafepay/templates/omultisafepay.ftl"/>
-        <event type="java" path="org.ofbiz.order.shoppingcart.CheckOutEvents" invoke="checkExternalPayment"/>
-        <response name="none" type="request" value="emailorder"/>
-        <response name="offline" type="request" value="emailorder"/>
-        <response name="omultisafepay" type="request" value="callMultiSafepay"/>
-        <response name="error" type="view" value="checkoutreview"/>
     </#if>
-
-
-<#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
- <#include "component://omultisafepay/templates/omultisafepay.ftl"/>
-</#if>
-
 
 ## Configuration
 Configuration of the application (component), to make it work with the 3rd Party Payment provider, is done in the component. It is multi-tenant enabled, as data is stored in the db of the tenant instance.
